@@ -1,0 +1,66 @@
+#
+# Navigation
+#
+
+# Left
+h
+
+# Down
+j
+
+# Up
+k
+
+# Right
+l
+
+#
+# Edits
+#
+
+# Insert before cursor
+i
+
+# Insert after cursor
+a
+
+# Insert at beginning of line
+I
+
+# Insert at end of line
+A
+
+# Delete character under cursor
+x
+
+# Delete character before cursor
+X
+
+# Delete to end of line
+D
+
+#
+# Copilot
+#
+
+# Accept suggestion
+<Tab>
+
+# Next suggestion
+<M-]>
+
+# Previous suggestion
+<M-[>
+
+# Dismiss suggestion
+<C-]>
+
+# Accept word suggestion
+<M-Right>
+
+# Accept line suggestion
+<M-C-Right>
+
+# Select model
+:Copilot model
+
