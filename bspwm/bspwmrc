@@ -24,7 +24,8 @@ bspc rule -a URxvt:sxhkd_help state=floating
 bspc rule -a URxvt:calendar state=floating
 bspc rule -a URxvt:nm state=floating
 bspc rule -a Firefox:Toolkit state=floating
+bspc rule -a Zathura state=tiled
 
 /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &
 picom &
-urxvt -e wtf &
+urxvt -e wtfutil &

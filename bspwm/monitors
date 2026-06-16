@@ -12,7 +12,8 @@ echo \"$1\"
 #if [[ $(mons | grep Monitors | cut -d : -f 2) -le 1 ]]
 if [ $MONS_NUMBER -le 1 ] || [ $monitors -eq 1 ]
 then
-    bspc monitor -d 1 2 3 4 5 6 7 8 9 a
+    bspc monitor -d 1 2 3 4 5 6 7 8 9 a b c d e f
+    xrandr | grep Virtual > /dev/null && xrandr --output Virtual-1 --mode 1920x1080
 else
     export MON_SECONDARY=$(mons | grep enabled | grep -v '*' | cut -d: -f2 | tr -d ' ' | cut -d'(' -f1)
     ctr = 0
