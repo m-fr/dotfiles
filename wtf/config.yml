@@ -238,7 +238,7 @@ wtf:
       border: false
       focusable: false
       type: cmdrunner
-      cmd: "wtf"
+      cmd: "wtfutil"
       args: ["-v"]
       color: lime
       position:

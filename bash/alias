@@ -21,6 +21,9 @@ alias wget='wget2'
 # python
 alias py='python3'
 
+# wtf
+alias wtf='wtfutil'
+
 # help
 alias shelp='bash -c help'
 alias bathelp='bat --plain --language=help'

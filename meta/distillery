@@ -1,0 +1,6 @@
+install github/junegunn/fzf@0.73.1
+install github/lsd-rs/lsd@1.2.0
+install github/sharkdp/bat@0.26.1
+install github/typst/typst@0.15.0
+install github/wtfutil/wtf@0.49.1
+

@@ -35,6 +35,11 @@ if [ -d "$HOME/.local/share/flatpak/exports/bin/" ] ; then
     PATH="$HOME/.local/share/flatpak/exports/bin/:$PATH"
 fi
 
+# add Distillery binaries to path
+if [ -d "$HOME/.distillery/bin" ] ; then
+    PATH="$HOME/.distillery/bin:$PATH:$PATH"
+fi
+
 # environment
 if [ -f "$HOME/.env" ]; then
     . "$HOME/.env"
