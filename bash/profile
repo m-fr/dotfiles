@@ -52,3 +52,5 @@ fi
 xset -b
 xsetroot -cursor_name trek
 xrdb -merge "$HOME/.Xresources"
+
+. "$HOME/.local/bin/env"

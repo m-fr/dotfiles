@@ -49,7 +49,7 @@ symbol = ' '
 [time]
 disabled = false
 style = "bg:comment"
-time_format = '%T  %v'
+time_format = '%T  %Y-%b-%d'
 format = "[ $time ]($style)"
 
 [os]
