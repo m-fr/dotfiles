@@ -21,6 +21,12 @@
       stdout: true
       stderr: false
 
+- shell:
+    - description: Installing resolvconf
+      command: sudo apt-get install -y resolvconf
+    - description: Restoring dns config
+      command: sudo resolvconf -u
+
 ## FLATPAK INSTALL
 - shell:
     - description: Setting up Flatpak
@@ -53,7 +59,8 @@
     - description: Installing eww dependencies
       command: sudo apt-get install -y libgtk-3-dev libdbusmenu-gtk3-dev
     - description: Installing eww
-      command: $HOME/.cargo/bin/cargo install --git https://github.com/elkowar/eww.git --tag v0.5.0 --no-default-features --features x11
+      # version 0.6.0 with dependency updates
+      command: $HOME/.cargo/bin/cargo install --git https://github.com/elkowar/eww.git --rev 8b9d65f80072b9e4da1f2457481d5ff363913d32 --no-default-features --features x11
 
 - link:
     ~/.local/bin:

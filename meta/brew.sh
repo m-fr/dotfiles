@@ -1,6 +1,7 @@
 #!/bin/bash
 
-command -v brew > /dev/null || (echo "This system is not using brew package manager" && exit 1)
+BREW="/home/linuxbrew/.linuxbrew/bin/brew"
+[[ -f "$BREW" ]] || (echo "This system is not using brew package manager" && exit 1)
 
 [[ -f "$1" ]] || (echo "Packages file not found" && exit 1)
 
@@ -10,5 +11,5 @@ do
     [[ "${item:0:1}" == "#" ]] && continue
 
     echo "Installing $item"
-    brew install -y $item || echo -e "\e[31m$item installation failed\e[0m"
+    $BREW install -y $item || echo -e "\e[31m$item installation failed\e[0m"
 done
