@@ -20,12 +20,17 @@
       stdin: true
       stdout: true
       stderr: false
-
 - shell:
     - description: Installing resolvconf
       command: sudo apt-get install -y resolvconf
     - description: Restoring dns config
       command: sudo resolvconf -u
+- shell:
+    - description: Installing VS Code
+      command: cd meta && bash ./vscode.sh
+      stdin: true
+      stdout: true
+      stderr: false
 
 ## FLATPAK INSTALL
 - shell:
