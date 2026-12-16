@@ -1,6 +1,6 @@
 # editor
 export EDITOR="vim"
-export VISUAL="vim"
+export VISUAL="$EDITOR"
 
 # interfaces
 export IF_ETH=""
@@ -18,4 +18,9 @@ export APP_IDE="vim"
 export APP_SECRETS="keepass2"
 export APP_MIXER="pavucontrol"
 # export APP_=""
+
+# Flameshot
+export SDL_VIDEODRIVER=wayland
+export _JAVA_AWT_WM_NONREPARENTING=1
+export QT_QPA_PLATFORM=wayland
 

@@ -1,56 +1,56 @@
+export PROFILE_LOADED=1
+
+# Setup PATH
+ADD_TO_PATH="
+$HOME/.local/bin
+$HOME/.local/usr/bin
+/var/lib/flatpak/exports/bin/
+$HOME/.local/share/flatpak/exports/bin/
+/usr/local/go/bin
+$HOME/go/bin
+"
+
+OLD_IFS="$IFS"
+IFS='
+'
+
+for dir in $ADD_TO_PATH; do
+    if [ -d "$dir" ]; then
+        case ":$PATH:" in
+            *":$dir:"*) ;;
+            *) PATH="$PATH:$dir" ;;
+        esac
+    fi
+done
+
+IFS="$OLD_IFS"
+export PATH
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv sh)"
+
+# Setup env
+SETUP_ENV="
+$HOME/.env
+$HOME/.cargo/env
+$HOME/.local/bin/env
+"
+
+OLD_IFS="$IFS"
+IFS='
+'
+
+for file in $SETUP_ENV; do
+    if [ -f "$file" ]; then
+        . "$file"
+    fi
+done
+
+IFS="$OLD_IFS"
+
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
-    # include .bashrc if it exists
     if [ -f "$HOME/.bashrc" ]; then
 	. "$HOME/.bashrc"
     fi
 fi
 
-# set PATH so it includes user's private bin if it exists
-if [ -d "$HOME/bin" ] ; then
-    PATH="$HOME/bin:$PATH"
-fi
-
-# set PATH so it includes go executable if it exists
-if [ -d "/usr/local/go/bin" ] ; then
-    PATH="/usr/local/go/bin:$PATH"
-fi
-if [ -d "$HOME/go/bin" ] ; then
-    PATH="$HOME/go/bin:$PATH"
-fi
-
-# set PATH so it includes user's private bin if it exists
-if [ -d "$HOME/.local/bin" ] ; then
-    PATH="$HOME/.local/bin:$PATH"
-fi
-if [ -d "$HOME/.local/usr/bin" ] ; then
-    PATH="$HOME/.local/usr/bin:$PATH"
-fi
-
-# add Flatpak binaries to path
-if [ -d "/var/lib/flatpak/exports/bin/" ] ; then
-    PATH="/var/lib/flatpak/exports/bin/:$PATH"
-fi
-if [ -d "$HOME/.local/share/flatpak/exports/bin/" ] ; then
-    PATH="$HOME/.local/share/flatpak/exports/bin/:$PATH"
-fi
-
-# add Distillery binaries to path
-if [ -d "$HOME/.distillery/bin" ] ; then
-    PATH="$HOME/.distillery/bin:$PATH:$PATH"
-fi
-
-# environment
-if [ -f "$HOME/.env" ]; then
-    . "$HOME/.env"
-fi
-
-if [ -f "$HOME/.cargo/env" ]; then
-    . "$HOME/.cargo/env"
-fi
-
-xset -b
-xsetroot -cursor_name trek
-xrdb -merge "$HOME/.Xresources"
-
-. "$HOME/.local/bin/env"

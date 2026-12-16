@@ -48,19 +48,31 @@
       stdout: true
       stderr: false
 
+## Language support
+- shell:
+    - description: Installing uv
+      command: curl -LsSf https://astral.sh/uv/install.sh | sh
+    - description: Installing rust
+      command: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain stable -y
+
 ## CUSTOM INSTALL
+- shell:
+    - description: Installing kitty
+      command: curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+- link:
+    ~/.local/bin:
+        glob: true
+        path: ~/.local/kitty.app/bin/*
 - shell:
     - description: Installing submodules
       command: git submodule update --init --recursive
     - description: Installing mons
       command: cd mons && DESTDIR=$HOME/.local make install
-    - description: Installing rust
-      command: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain stable -y
     - description: Installing eww dependencies
       command: sudo apt-get install -y libgtk-3-dev libdbusmenu-gtk3-dev
     - description: Installing eww
       # version 0.6.0 with dependency updates
-      command: $HOME/.cargo/bin/cargo install --git https://github.com/elkowar/eww.git --rev 8b9d65f80072b9e4da1f2457481d5ff363913d32 --no-default-features --features x11
+      command: $HOME/.cargo/bin/cargo install --git https://github.com/elkowar/eww.git --rev 8b9d65f80072b9e4da1f2457481d5ff363913d32 --no-default-features --features wayland
 
 - link:
     ~/.local/bin:
@@ -83,23 +95,24 @@
 
 ## INSTALL DOTFILES
 - create:
-    - ~/.config/bspwm
     - ~/.config/cava
     - ~/.config/direnv
     - ~/.config/dunst
     - ~/.config/eww
+    - ~/.config/kitty
     - ~/.config/lsd
     - ~/.config/rofi
-    - ~/.config/sxhkd
+    - ~/.config/sway
+    - ~/.config/swaylock
     - ~/.config/VSCodium/User
     - ~/.config/wtf
     - ~/.config/bat
     - ~/.config/zathura
 
 - link:
-    ~/.config/bspwm:
+    ~/.config/bat:
         glob: true
-        path: bspwm/*
+        path: bat/*
     ~/.config/cava:
         glob: true
         path: cava/*
@@ -112,23 +125,26 @@
     ~/.config/eww:
         glob: true
         path: widgets/*
+    ~/.config/kitty:
+        glob: true
+        path: kitty/*
     ~/.config/lsd:
         glob: true
         path: lsd/*
     ~/.config/rofi:
         glob: true
         path: rofi/*
-    ~/.config/sxhkd:
+    ~/.config/sway:
         glob: true
-        path: sxhkd/*
+        path: sway/*
+    ~/.config/swaylock:
+        glob: true
+        path: swaylock/*
     ~/.config/VSCodium/User/settings.json:
         path: vscode/settings.json
     ~/.config/wtf:
         glob: true
         path: wtf/*
-    ~/.config/bat:
-        glob: true
-        path: bat/*
     ~/.config/zathura:
         glob: true
         path: zathura/*
